@@ -50,8 +50,10 @@ export default function MetroHero() {
     function render() {
       animation = 0;
       const distance = section.offsetHeight - canvas.parentElement.offsetHeight;
-      const progress = motion.matches || distance <= 0 ? 0
-        : Math.max(0, Math.min(1, (stickyTop - section.getBoundingClientRect().top) / distance));
+      const progress =
+        motion.matches || distance <= 0
+          ? 0
+          : Math.max(0, Math.min(1, (stickyTop - section.getBoundingClientRect().top) / distance));
       const target = Math.round(progress * (frameCount - 1));
 
       let nearest = displayed;
@@ -115,26 +117,25 @@ export default function MetroHero() {
         <div className="metro-copy wrap">
           <div className="metro-messages">
             <div className="metro-message metro-opening">
-          <p className="eyebrow">DATA STRUCTURES &amp; ALGORITHMS</p>
-          <h1 id="hero-title">Can you solve the next one without hints?</h1>
-          <p className="intro">Log where you got stuck, then try a different problem that tests the same pattern.</p>
+              <p className="eyebrow">DATA STRUCTURES &amp; ALGORITHMS</p>
+              <h1 id="hero-title">Can you solve the next one without hints?</h1>
+              <p className="intro">
+                Log where you got stuck, then try a different problem that tests the same pattern.
+              </p>
             </div>
             <div className="metro-message metro-arrival">
               <h2>Same pattern. New problem.</h2>
               <p className="intro">Put what you learned to work on your next attempt.</p>
             </div>
           </div>
-          <SiteGlowButton as="a" className="cta" href="#practice" trigger="always">Start Practicing <span aria-hidden="true">↘</span></SiteGlowButton>
+          <SiteGlowButton as="a" className="cta" href="#practice" trigger="always">
+            Start Practicing <span aria-hidden="true">↘</span>
+          </SiteGlowButton>
         </div>
-        <a className="metro-credit" href="https://www.guglielmogiannattasio.it">by guglielmogiannattasio.exe</a>
+        <a className="metro-credit" href="https://www.guglielmogiannattasio.it">
+          by guglielmogiannattasio.exe
+        </a>
       </div>
     </section>
   );
 }
-
-
-
-
-
-
-

@@ -7,7 +7,8 @@ const rewindShadow = [
   '25px 25px 0px #f40468',
   '45px 45px 10px #f40468',
 ].join(', ');
-const restingShadow = '0px 0px 0px #07bccc00, 0px 0px 0px #e601c000, 0px 0px 0px #e9019a00, 0px 0px 0px #f4046800, 0px 0px 0px #f4046800';
+const restingShadow =
+  '0px 0px 0px #07bccc00, 0px 0px 0px #e601c000, 0px 0px 0px #e9019a00, 0px 0px 0px #f4046800, 0px 0px 0px #f4046800';
 
 export default function TextRewind({ id, children }) {
   const reducedMotion = useReducedMotion();

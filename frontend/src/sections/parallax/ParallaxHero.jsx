@@ -14,9 +14,7 @@ export default function ParallaxHero() {
     function draw() {
       frame = 0;
       const { top, height } = section.getBoundingClientRect();
-      const progress = motion.matches || height <= 0
-        ? 0
-        : Math.max(0, Math.min(1, -top / height));
+      const progress = motion.matches || height <= 0 ? 0 : Math.max(0, Math.min(1, -top / height));
       section.style.setProperty('--parallax-progress', progress);
     }
 
@@ -40,12 +38,12 @@ export default function ParallaxHero() {
   return (
     <section ref={sectionRef} className="parallax-hero" aria-labelledby="parallax-title">
       <div className="parallax-scene">
-      <img className="parallax-art parallax-far" src={art(1)} alt="" decoding="async" />
-      <img className="parallax-art parallax-mid" src={art(2)} alt="" decoding="async" />
-      <div className="parallax-copy wrap">
-        <h2 id="parallax-title">Same pattern. New problem.</h2>
-      </div>
-      <img className="parallax-art parallax-near" src={art(3)} alt="" decoding="async" />
+        <img className="parallax-art parallax-far" src={art(1)} alt="" decoding="async" />
+        <img className="parallax-art parallax-mid" src={art(2)} alt="" decoding="async" />
+        <div className="parallax-copy wrap">
+          <h2 id="parallax-title">Same pattern. New problem.</h2>
+        </div>
+        <img className="parallax-art parallax-near" src={art(3)} alt="" decoding="async" />
       </div>
     </section>
   );

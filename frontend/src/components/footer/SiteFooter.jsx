@@ -5,8 +5,13 @@ import footerStyles from './WordmarkFooter.original.css?inline';
 
 const brand = {
   name: 'AlgoPeak',
-  mark: <span aria-hidden="true" style={{ fontSize: '1.4rem', fontWeight: 800 }}>⌁</span>,
-  blurb: 'Practice data structures and algorithms and get better at recognizing when to use each pattern.',
+  mark: (
+    <span aria-hidden="true" style={{ fontSize: '1.4rem', fontWeight: 800 }}>
+      ⌁
+    </span>
+  ),
+  blurb:
+    'Practice data structures and algorithms and get better at recognizing when to use each pattern.',
 };
 
 const columns = [
@@ -26,9 +31,7 @@ const columns = [
   },
   {
     title: 'Problems',
-    links: [
-      { label: 'Problems', href: '/problems' },
-    ],
+    links: [{ label: 'Problems', href: '/problems' }],
   },
 ];
 
@@ -49,10 +52,11 @@ export default function SiteFooter() {
 
   return (
     <div ref={host}>
-      {root && createPortal(
-        <>
-          <style>{footerStyles}</style>
-          <style>{`
+      {root &&
+        createPortal(
+          <>
+            <style>{footerStyles}</style>
+            <style>{`
             :host { display: block; background: #000; }
             .footer-theme {
               --background: #000;
@@ -75,20 +79,19 @@ export default function SiteFooter() {
             [data-wordmark] { --wm: #e5e5e5; --glint: #fff; padding-top: clamp(48px, 8vw, 110px); }
             [data-legal] { padding-bottom: 24px; }
           `}</style>
-          <div className="footer-theme">
-            <WordmarkFooter
-              wordmark="ALGOPEAK"
-              brand={brand}
-              columns={columns}
-              offices={offices}
-              status={{ label: 'Practice demo', tone: 'ok' }}
-              reveal="inView"
-            />
-          </div>
-        </>,
-        root,
-      )}
+            <div className="footer-theme">
+              <WordmarkFooter
+                wordmark="ALGOPEAK"
+                brand={brand}
+                columns={columns}
+                offices={offices}
+                status={{ label: 'Practice demo', tone: 'ok' }}
+                reveal="inView"
+              />
+            </div>
+          </>,
+          root,
+        )}
     </div>
   );
 }
-

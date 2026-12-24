@@ -10,9 +10,10 @@ const items = [
 
 export default function LiquidNavbar({ problemsPage, route }) {
   const [scrollSelection, setScrollSelection] = useState(null);
-  const homeActive = scrollSelection?.route === route
-    ? scrollSelection.index
-    : Number(route.hash === '#practice-overview');
+  const homeActive =
+    scrollSelection?.route === route
+      ? scrollSelection.index
+      : Number(route.hash === '#practice-overview');
 
   useEffect(() => {
     if (problemsPage) return;
@@ -23,9 +24,9 @@ export default function LiquidNavbar({ problemsPage, route }) {
       frame = 0;
       const marker = window.innerHeight * 0.4;
       const index = Number(overview.getBoundingClientRect().top <= marker);
-      setScrollSelection((previous) => previous?.route === route && previous.index === index
-        ? previous
-        : { route, index });
+      setScrollSelection((previous) =>
+        previous?.route === route && previous.index === index ? previous : { route, index },
+      );
     }
 
     function schedule() {
@@ -43,11 +44,13 @@ export default function LiquidNavbar({ problemsPage, route }) {
 
   return (
     <header className="liquid-header">
-      <OriginalNavbar className="liquid-nav" tone="dark" items={items} active={problemsPage ? 2 : homeActive} sound={false} />
+      <OriginalNavbar
+        className="liquid-nav"
+        tone="dark"
+        items={items}
+        active={problemsPage ? 2 : homeActive}
+        sound={false}
+      />
     </header>
   );
 }
-
-
-
-

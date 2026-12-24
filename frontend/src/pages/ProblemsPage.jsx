@@ -13,7 +13,8 @@ const problems = [
       javascript: 'function twoSum(nums, target) {\n  // Write your solution here.\n}\n',
       java: 'class Solution {\n  public int[] twoSum(int[] nums, int target) {\n    // Write your solution here.\n    return new int[0];\n  }\n}\n',
     },
-    description: 'Given an array of integers and a target, return the indices of two distinct elements whose sum equals the target. Assume there is exactly one solution.',
+    description:
+      'Given an array of integers and a target, return the indices of two distinct elements whose sum equals the target. Assume there is exactly one solution.',
   },
   {
     id: 'contains-duplicate',
@@ -48,7 +49,9 @@ export default function ProblemsPage() {
                     <span className="problem-card-title">{title}</span>
                     <span className="problem-card-preview">{preview}</span>
                   </span>
-                  <span className="problem-card-arrow" aria-hidden="true">↗</span>
+                  <span className="problem-card-arrow" aria-hidden="true">
+                    ↗
+                  </span>
                 </summary>
                 <p>{description}</p>
                 <PracticeCodeBlock problemId={id} title={title} starter={starter} />
@@ -60,7 +63,3 @@ export default function ProblemsPage() {
     </main>
   );
 }
-
-
-
-

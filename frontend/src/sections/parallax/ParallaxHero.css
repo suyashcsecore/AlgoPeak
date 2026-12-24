@@ -1,4 +1,6 @@
-﻿.parallax-hero { position: relative; }
+﻿.parallax-hero {
+  position: relative;
+}
 .parallax-scene {
   position: relative;
   isolation: isolate;
@@ -17,8 +19,14 @@
   pointer-events: none;
   transform: translateY(calc(var(--parallax-progress, 0) * var(--travel)));
 }
-.parallax-far { z-index: -3; --travel: 70%; }
-.parallax-mid { z-index: -2; --travel: 55%; }
+.parallax-far {
+  z-index: -3;
+  --travel: 70%;
+}
+.parallax-mid {
+  z-index: -2;
+  --travel: 55%;
+}
 .parallax-near {
   z-index: 2;
   --travel: 10%;
@@ -28,7 +36,7 @@
 }
 .parallax-scene::before,
 .parallax-scene::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -40,7 +48,13 @@ main > .sparkles-intro {
   inset: 0 0 auto;
   z-index: 3;
   height: clamp(150px, 27svh, 320px);
-  background: linear-gradient(to bottom, #0a1622, rgb(10 22 34 / 72%) 29%, rgb(10 22 34 / 25%) 65%, transparent);
+  background: linear-gradient(
+    to bottom,
+    #0a1622,
+    rgb(10 22 34 / 72%) 29%,
+    rgb(10 22 34 / 25%) 65%,
+    transparent
+  );
 }
 .parallax-scene::after {
   z-index: 3;
@@ -60,12 +74,19 @@ main > .sparkles-intro {
   color: #fff;
   font-size: clamp(2.5rem, 6vw, 5.5rem);
   font-weight: 800;
-  letter-spacing: -.055em;
-  line-height: .98;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
   text-shadow: 0 2px 12px #0003;
 }
-.parallax-copy p { max-width: 43ch; margin: 0 auto; color: #fff; text-shadow: 0 2px 8px #000; }
+.parallax-copy p {
+  max-width: 43ch;
+  margin: 0 auto;
+  color: #fff;
+  text-shadow: 0 2px 8px #000;
+}
 
-@media (prefers-reduced-motion: reduce) { .parallax-scene { height: max(490px, 100svh); } }
-
-
+@media (prefers-reduced-motion: reduce) {
+  .parallax-scene {
+    height: max(490px, 100svh);
+  }
+}

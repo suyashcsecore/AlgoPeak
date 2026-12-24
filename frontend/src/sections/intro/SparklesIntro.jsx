@@ -57,10 +57,13 @@ function TypingHeadline() {
   return (
     <h2 id="sparkles-title" className="typing-headline" aria-label={messages[0].replace('\n', ' ')}>
       {messages.map((message) => (
-        <span className="typing-reserve" aria-hidden="true" key={message}>{message}</span>
+        <span className="typing-reserve" aria-hidden="true" key={message}>
+          {message}
+        </span>
       ))}
       <span className="typing-text" aria-hidden="true">
-        {text}{!reduced && <span className="typing-caret">|</span>}
+        {text}
+        {!reduced && <span className="typing-caret">|</span>}
       </span>
     </h2>
   );
@@ -151,10 +154,18 @@ export default function SparklesIntro() {
       <div className="sparkles-planets" aria-hidden="true">
         <span className="planet planet-rocky" />
         <span className="planet planet-ringed" />
-        <img className="black-hole" src={`${import.meta.env.BASE_URL}space/black-hole.png`} alt="" decoding="async" />
+        <img
+          className="black-hole"
+          src={`${import.meta.env.BASE_URL}space/black-hole.png`}
+          alt=""
+          decoding="async"
+        />
       </div>
       <div className="shooting-stars" aria-hidden="true">
-        <span /><span /><span /><span />
+        <span />
+        <span />
+        <span />
+        <span />
         {Array.from({ length: 24 }, (_, index) => (
           <span
             key={index}
@@ -168,7 +179,12 @@ export default function SparklesIntro() {
         ))}
       </div>
       <div className="shining-stars" aria-hidden="true">
-        <span /><span /><span /><span /><span /><span />
+        <span />
+        <span />
+        <span />
+        <span />
+        <span />
+        <span />
         {Array.from({ length: 140 }, (_, index) => (
           <span
             className="small-star"
@@ -185,7 +201,10 @@ export default function SparklesIntro() {
       </div>
       <div className="wrap">
         <TypingHeadline />
-        <p>Practice data structures and algorithms, capture what tripped you up, and put the same idea to work on a new problem.</p>
+        <p>
+          Practice data structures and algorithms, capture what tripped you up, and put the same
+          idea to work on a new problem.
+        </p>
       </div>
       <div className="sparkles-field" aria-hidden="true">
         <canvas ref={canvasRef} />
@@ -193,5 +212,3 @@ export default function SparklesIntro() {
     </section>
   );
 }
-
-

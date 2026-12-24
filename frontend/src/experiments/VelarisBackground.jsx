@@ -96,7 +96,11 @@ export default function VelarisBackground() {
 
   useEffect(() => {
     const canvas = ref.current;
-    const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
+    const gl = canvas.getContext('webgl', {
+      alpha: false,
+      antialias: false,
+      powerPreference: 'low-power',
+    });
     if (!gl) return;
 
     const vertex = compile(gl, gl.VERTEX_SHADER, vertexShaderGLSL);
@@ -125,13 +129,11 @@ export default function VelarisBackground() {
     const resolution = gl.getUniformLocation(program, 'u_resolution');
     const time = gl.getUniformLocation(program, 'u_time');
     gl.uniform1f(gl.getUniformLocation(program, 'u_grain'), 0.14);
-    gl.uniform3f(gl.getUniformLocation(program, 'u_bg'), 0.03, 0.06, 0.10);
-    gl.uniform3fv(gl.getUniformLocation(program, 'u_colors[0]'), new Float32Array([
-      0.12, 0.40, 0.31,
-      0.16, 0.52, 0.43,
-      0.08, 0.31, 0.38,
-      0.07, 0.24, 0.28,
-    ]));
+    gl.uniform3f(gl.getUniformLocation(program, 'u_bg'), 0.03, 0.06, 0.1);
+    gl.uniform3fv(
+      gl.getUniformLocation(program, 'u_colors[0]'),
+      new Float32Array([0.12, 0.4, 0.31, 0.16, 0.52, 0.43, 0.08, 0.31, 0.38, 0.07, 0.24, 0.28]),
+    );
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;

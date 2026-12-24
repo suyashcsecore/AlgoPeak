@@ -18,11 +18,21 @@ export default function App() {
     }
 
     function navigate(event) {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
       const link = event.composedPath().find((element) => element instanceof HTMLAnchorElement);
-      if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+      if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self'))
+        return;
       const next = new URL(link.href);
-      if (next.origin !== window.location.origin || next.pathname === window.location.pathname) return;
+      if (next.origin !== window.location.origin || next.pathname === window.location.pathname)
+        return;
       if (next.pathname !== '/' && !problemsPath.test(next.pathname)) return;
 
       event.preventDefault();
@@ -54,11 +64,18 @@ export default function App() {
         <SiteFooter />
       </div>
       {problemsPage && (
-        <Suspense fallback={<main className="problems-page"><p className="wrap" role="status">Loading problems…</p></main>}>
+        <Suspense
+          fallback={
+            <main className="problems-page">
+              <p className="wrap" role="status">
+                Loading problems…
+              </p>
+            </main>
+          }
+        >
           <ProblemsPage />
         </Suspense>
       )}
     </>
   );
 }
-

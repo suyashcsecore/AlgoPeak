@@ -8,12 +8,29 @@ const modules = import.meta.glob([
 const available = components.languages;
 const loads = new Map();
 
-const preferred = ['javascript', 'java', 'python', 'cpp', 'c', 'csharp', 'typescript', 'go', 'rust', 'kotlin', 'swift', 'ruby', 'php'];
+const preferred = [
+  'javascript',
+  'java',
+  'python',
+  'cpp',
+  'c',
+  'csharp',
+  'typescript',
+  'go',
+  'rust',
+  'kotlin',
+  'swift',
+  'ruby',
+  'php',
+];
 const remaining = Object.keys(available)
   .filter((id) => id !== 'meta' && !preferred.includes(id) && modules[modulePath(id)])
   .sort((left, right) => available[left].title.localeCompare(available[right].title));
 
-export const languages = [...preferred, ...remaining].map((id) => ({ id, label: available[id].title }));
+export const languages = [...preferred, ...remaining].map((id) => ({
+  id,
+  label: available[id].title,
+}));
 
 function modulePath(id) {
   return `/node_modules/prismjs/components/prism-${id}.js`;

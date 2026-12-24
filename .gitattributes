@@ -1,0 +1,6 @@
+frontend/**/*.js text eol=lf
+frontend/**/*.jsx text eol=lf
+frontend/**/*.css text eol=lf
+frontend/**/*.json text eol=lf
+frontend/**/*.html text eol=lf
+frontend/.prettierignore text eol=lf

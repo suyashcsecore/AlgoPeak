@@ -23,10 +23,11 @@ export default function LampAbout() {
 
   return (
     <div id="about" ref={host}>
-      {root && createPortal(
-        <>
-          <style>{lampStyles + dustStyles}</style>
-          <style>{`
+      {root &&
+        createPortal(
+          <>
+            <style>{lampStyles + dustStyles}</style>
+            <style>{`
             :host { display: block; background: #000; }
             .site-lamp.bg-slate-950, .site-lamp .bg-slate-950 { background-color: #000; }
             .site-lamp {
@@ -66,35 +67,34 @@ export default function LampAbout() {
               line-height: 1.65;
             }
           `}</style>
-          <section aria-labelledby="about-title">
-            <MotionConfig reducedMotion="user">
-              <Lamp className="site-lamp" backdrop={
-                <AmbientDust />
-              }>
-                <motion.h2
-                  style={reducedMotion ? undefined : { x: headingX, opacity: headingOpacity }}
-                  id="about-title"
-                  className="bg-gradient-to-br from-slate-300 to-slate-500 py-4 bg-clip-text text-center text-4xl font-medium tracking-tight text-transparent md:text-7xl"
-                >
-                  Learn the pattern.<br />Use it again.
-                </motion.h2>
-                <motion.p
-                  style={reducedMotion ? undefined : { x: descriptionX, opacity: descriptionOpacity }}
-                  className="lamp-description"
-                >
-                  AlgoPeak helps you recognize when to use a data structure or algorithm. Solve a problem, revisit what tripped you up, then try a fresh problem that uses the same idea. Can you spot the pattern and solve it without hints?
-                </motion.p>
-              </Lamp>
-            </MotionConfig>
-          </section>
-        </>,
-        root,
-      )}
+            <section aria-labelledby="about-title">
+              <MotionConfig reducedMotion="user">
+                <Lamp className="site-lamp" backdrop={<AmbientDust />}>
+                  <motion.h2
+                    style={reducedMotion ? undefined : { x: headingX, opacity: headingOpacity }}
+                    id="about-title"
+                    className="bg-gradient-to-br from-slate-300 to-slate-500 py-4 bg-clip-text text-center text-4xl font-medium tracking-tight text-transparent md:text-7xl"
+                  >
+                    Learn the pattern.
+                    <br />
+                    Use it again.
+                  </motion.h2>
+                  <motion.p
+                    style={
+                      reducedMotion ? undefined : { x: descriptionX, opacity: descriptionOpacity }
+                    }
+                    className="lamp-description"
+                  >
+                    AlgoPeak helps you recognize when to use a data structure or algorithm. Solve a
+                    problem, revisit what tripped you up, then try a fresh problem that uses the
+                    same idea. Can you spot the pattern and solve it without hints?
+                  </motion.p>
+                </Lamp>
+              </MotionConfig>
+            </section>
+          </>,
+          root,
+        )}
     </div>
   );
 }
-
-
-
-
-
