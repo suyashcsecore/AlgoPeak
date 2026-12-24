@@ -1,0 +1,71 @@
+﻿.parallax-hero { position: relative; }
+.parallax-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  height: max(590px, 120svh);
+  background: #080d17;
+}
+.parallax-art {
+  position: absolute;
+  inset: -17.5% 0 auto;
+  width: 100%;
+  height: 117.5%;
+  object-fit: cover;
+  pointer-events: none;
+  transform: translateY(calc(var(--parallax-progress, 0) * var(--travel)));
+}
+.parallax-far { z-index: -3; --travel: 70%; }
+.parallax-mid { z-index: -2; --travel: 55%; }
+.parallax-near {
+  z-index: 2;
+  --travel: 10%;
+  object-position: center calc(50% + var(--parallax-progress, 0) * 50%);
+  transform-origin: center bottom;
+  transform: translateY(calc(var(--parallax-progress, 0) * var(--travel)));
+}
+.parallax-scene::before,
+.parallax-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+main > .sparkles-intro {
+  background: linear-gradient(to bottom, #000 70%, #02060c 85%, #0a1622 100%);
+}
+.parallax-scene::before {
+  inset: 0 0 auto;
+  z-index: 3;
+  height: clamp(150px, 27svh, 320px);
+  background: linear-gradient(to bottom, #0a1622, rgb(10 22 34 / 72%) 29%, rgb(10 22 34 / 25%) 65%, transparent);
+}
+.parallax-scene::after {
+  z-index: 3;
+  background: linear-gradient(transparent 71%, rgb(0 0 0 / 55%) 86%, #000 99%, #000);
+}
+.parallax-copy {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 0 0 20svh;
+  transform: translateY(calc(var(--parallax-progress, 0) * 48svh));
+  opacity: clamp(0, calc(1 - var(--parallax-progress, 0) * 1.6), 1);
+}
+.parallax-copy h2 {
+  margin: 0 auto 18px;
+  max-width: 16ch;
+  color: #fff;
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: -.055em;
+  line-height: .98;
+  text-shadow: 0 2px 12px #0003;
+}
+.parallax-copy p { max-width: 43ch; margin: 0 auto; color: #fff; text-shadow: 0 2px 8px #000; }
+
+@media (prefers-reduced-motion: reduce) { .parallax-scene { height: max(490px, 100svh); } }
+
+

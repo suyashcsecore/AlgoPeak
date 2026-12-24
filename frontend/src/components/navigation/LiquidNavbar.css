@@ -1,0 +1,28 @@
+﻿.liquid-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  min-height: var(--navbar-height);
+  padding-inline: 12px;
+  background: #000;
+}
+.liquid-header .liquid-nav {
+  box-sizing: border-box;
+  width: min(1140px, 100%);
+}
+.liquid-header .liquid-nav .nimbus-item {
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+  text-decoration: none;
+}
+@media (max-width: 520px) {
+  :root { --navbar-height: 64px; }
+  .liquid-header .liquid-nav .nimbus-item { padding-inline: 8px; }
+}
+@media (max-width: 400px) {
+  .liquid-header .liquid-nav .nimbus-item { flex: 1 1 auto; font-size: .75rem; gap: 4px; }
+  .liquid-header .liquid-nav .nv-ico svg { width: 14px; height: 14px; }
+}

@@ -1,0 +1,62 @@
+﻿            .lamp-dust {
+              position: absolute;
+              inset: 0;
+              width: 100%;
+              overflow: hidden;
+              pointer-events: none;
+              mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+            }
+            .lamp-dust span {
+              position: absolute;
+              width: var(--size);
+              height: var(--size);
+              border-radius: 50%;
+              background: #b5f5ff;
+              box-shadow: 0 0 7px #68dcf8;
+              opacity: .32;
+              animation: lamp-drift var(--duration) ease-in-out var(--delay) infinite alternate;
+            }
+            @keyframes lamp-drift {
+              from { opacity: .14; transform: translate(0, 10px); }
+              to { opacity: .58; transform: translate(var(--drift), -22px); }
+            }
+            @media (prefers-reduced-motion: reduce) {
+              .lamp-dust span { animation: none; }
+            }
+
+.ambient-layer, .ambient-streaks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ambient-streaks span {
+  position: absolute;
+  width: min(var(--length), 24vw);
+  height: 1px;
+  border-radius: 100%;
+  background: linear-gradient(90deg, transparent, #7eaeff75 68%, #e9f8ff);
+  box-shadow: 1px 0 5px -1px #b2d9ff65;
+  opacity: 0;
+  animation: ambient-shoot var(--cycle) linear var(--offset) infinite;
+}
+.ambient-streaks span::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -1px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #e9f8ff;
+  box-shadow: 0 0 6px #8bbaff;
+}
+@keyframes ambient-shoot {
+  0% { opacity: 0; transform: rotate(var(--angle)) translateX(-45px) scaleX(.55); }
+  3% { opacity: .8; }
+  14%, 100% { opacity: 0; transform: rotate(var(--angle)) translateX(clamp(145px, 18vw, 320px)) scaleX(1); }
+}
+.ambient-layer[data-visible="false"] span { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .ambient-streaks span { animation: none; }
+}
